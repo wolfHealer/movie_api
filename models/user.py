@@ -12,4 +12,16 @@ class User(Document):
     avatar: Optional[str]=Field(title="头像",description="头像",default=None)
     add_date: Optional[datetime] = datetime.now()
     edit_date: Optional[datetime] = datetime.now()
+    password: Optional[str] = Field(title="密码", description="密码", default=None)
     # wallet:Link[Wallet]=Field(title="钱包",description="钱包",default=None)
+    class Config:
+        schema_extra = {
+            "example": {
+                "phone_number": "12345678901",
+                "name": "张三",
+                "nickname": "张三",
+            }
+        }
+
+    class Settings:
+        name = "user"
