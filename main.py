@@ -1,5 +1,4 @@
 from fastapi import FastAPI
-from api.cake import cake_router as CakeRouter
 from contextlib import asynccontextmanager
 from db import initialize_database
 from fastapi.middleware.cors import CORSMiddleware
