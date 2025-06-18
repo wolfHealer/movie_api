@@ -1,8 +1,6 @@
 # api/comment.py
-from fastapi import APIRouter, HTTPException, Depends, status
-from typing import List
+from fastapi import APIRouter, HTTPException, status
 from datetime import datetime
-import uuid
 
 from models import Video, Comment
 from schemas.comment import CommentCreate, CommentUpdate
