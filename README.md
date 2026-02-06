@@ -28,3 +28,43 @@ logs:日志记录
 实现视频播放时的实时弹幕功能
 这个后端架构设计提供了视频网站的核心功能，你可以根据实际需求进一步扩展和完善。
 ```
+
+# FastAPI + MongoDB 视频网站后端
+
+## 快速开始
+```bash
+cp .env.example .env
+# 推荐 Docker
+docker compose up --build
+# 本地运行
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+## API 概览
+- `POST /api/auth/register` 注册
+- `POST /api/auth/login` 登录（OAuth2PasswordRequestForm）
+- `GET  /api/auth/me` 当前用户
+- 
+- `GET  /api/categories` 分类列表
+- 
+- `GET  /api/videos?category_id=&page=&size=` 视频分页
+- `GET  /api/videos/{id}` 视频详情
+- `GET  /api/videos/{id}/comments` 评论列表
+- `POST /api/videos/{id}/comments` 发表点评（需登录）
+- `GET  /api/videos/{id}/is_favorite` 是否收藏（需登录）
+- `POST /api/videos/{id}/favorite` 收藏/取消（需登录）
+
+
+- `GET  /api/admin/videos` 全部视频
+- `POST /api/admin/videos` 新建视频（管理员）
+- `PUT  /api/admin/videos/{id}` 更新（管理员）
+- `POST /api/admin/videos/{id}/toggle` 上下架（管理员）
+- `DELETE /api/admin/videos/{id}` 删除（管理员）
+- `POST /api/admin/seed` 生成示例数据（管理员）
+
+
+
+
+### 1.评论需注册登陆
